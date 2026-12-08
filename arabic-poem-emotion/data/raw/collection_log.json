@@ -1,0 +1,24 @@
+{
+  "dataset": "Arabic Poem Emotion (Shahriar et al., 2023)",
+  "source_repository": "https://github.com/SakibShahriar95/Arabic-Poem-Emotion",
+  "source_commit": "5b78e03b31e377f83e8ad99b48549feba18a7e65",
+  "source_commit_date": "2024-08-24T14:59:32Z",
+  "paper_doi": "10.3390/computers12050089",
+  "collected_on": "2026-11-23",
+  "collection_tool": "Python urllib (notebook 01_data_collection.ipynb)",
+  "files": [
+    {
+      "file": "Arabic Poems dataset.csv",
+      "url": "https://raw.githubusercontent.com/SakibShahriar95/Arabic-Poem-Emotion/main/Arabic%20Poems%20dataset.csv",
+      "bytes": 19773151,
+      "sha256": "729dbca70adec96ea05fdb47c1308cede9701929a6c59e8fd066eaf38b7771d1",
+      "lines": 9456
+    },
+    {
+      "file": "README_source.md",
+      "url": "https://raw.githubusercontent.com/SakibShahriar95/Arabic-Poem-Emotion/main/README.md",
+      "bytes": 3039,
+      "sha256": "b139c0cbebf61dc3d926d05a065214daf6ab4f5a5e2ab286ba5217453497c080"
+    }
+  ]
+}

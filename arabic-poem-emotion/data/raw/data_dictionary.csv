@@ -1,0 +1,5 @@
+column,type,description
+poem_id,integer (stored as text),Sequential poem identifier (1 … 9452)
+poem,"text (Arabic, UTF-8)","Full poem; verses concatenated with spaces, often with diacritics"
+verses,integer,Number of verses (أبيات) in the poem
+emotion,categorical,Target label: joy / sad / love

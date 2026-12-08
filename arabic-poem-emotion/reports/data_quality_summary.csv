@@ -1,0 +1,9 @@
+Check,What we look for,What we found,Action (notebook 03)
+Encoding issues,"Invalid bytes, broken lines",3 invalid UTF-8 bytes → 3 poems split over 2 lines (+3 fragment rows),"Repair at byte level, re-join records"
+Missing values,Empty poems / labels,"0 empty poems; 3 missing labels, 3 missing `verses`",Impute label from contiguous block (flagged); recompute verses
+Duplicates,Same poem repeated,"15 exact, 25 after normalisation, 0 conflicting",Drop extra copies (after normalisation)
+Class imbalance,One emotion dominating,Sadness 43% / Love 36% / Joy 21%,"Stratified split, class weights, oversampling (train only)"
+Outliers,Very short / very long,min 7 words; 668 poems > 512 words,Keep; truncate or chunk for BERT
+Orthographic variation,"Diacritics, tatweel, alef/yaa variants","97% with diacritics, 98% with alef variants",Normalise
+Noise characters,"Punctuation, Latin, digits, URLs","85 poems w/ punctuation, 1 w/ Latin, 0 digits, 0 URLs",Remove
+Label reliability,Subjective labels,Keyword check consistent but overlapping,Manual review of 50 poems

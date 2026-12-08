@@ -1,0 +1,209 @@
+{
+  "repair": {
+    "repaired_records": [
+      1809,
+      8602,
+      9060
+    ],
+    "junction_bytes": {
+      "1809": "d9",
+      "8602": "d9",
+      "9060": "84"
+    },
+    "imputed_labels": [
+      [
+        1809,
+        "Sadness"
+      ],
+      [
+        8602,
+        "Joy"
+      ],
+      [
+        9060,
+        "Joy"
+      ]
+    ],
+    "stray_metadata_found": {
+      "1809": "العصر العباسي",
+      "8602": "مصر",
+      "9060": "تونس"
+    }
+  },
+  "cleaning_steps": [
+    {
+      "step": "Raw records",
+      "rows": 9452,
+      "removed": 0
+    },
+    {
+      "step": "Drop null / empty",
+      "rows": 9452,
+      "removed": 0
+    },
+    {
+      "step": "Drop exact duplicates",
+      "rows": 9437,
+      "removed": 15
+    },
+    {
+      "step": "Drop duplicates after normalisation",
+      "rows": 9427,
+      "removed": 10
+    },
+    {
+      "step": "Drop texts < 5 words",
+      "rows": 9427,
+      "removed": 0
+    }
+  ],
+  "vocabulary_by_step": [
+    {
+      "step": "Raw text",
+      "vocabulary": 539666,
+      "vs raw": "100%"
+    },
+    {
+      "step": "− URLs",
+      "vocabulary": 539666,
+      "vs raw": "100%"
+    },
+    {
+      "step": "− diacritics",
+      "vocabulary": 220573,
+      "vs raw": "41%"
+    },
+    {
+      "step": "− tatweel",
+      "vocabulary": 219479,
+      "vs raw": "41%"
+    },
+    {
+      "step": "Normalise alef variants (أ إ آ)",
+      "vocabulary": 213172,
+      "vs raw": "40%"
+    },
+    {
+      "step": "Alef maqsura to yaa (ى)",
+      "vocabulary": 210152,
+      "vs raw": "39%"
+    },
+    {
+      "step": "− punctuation, digits, Latin, symbols",
+      "vocabulary": 209484,
+      "vs raw": "39%"
+    },
+    {
+      "step": "Collapse elongated letters",
+      "vocabulary": 209471,
+      "vs raw": "39%"
+    },
+    {
+      "step": "(option) taa marbuta to haa (ة)",
+      "vocabulary": 206136,
+      "vs raw": "38%"
+    },
+    {
+      "step": "(option) − stop words",
+      "vocabulary": 206715,
+      "vs raw": "38%"
+    },
+    {
+      "step": "(option) + ISRI stemming",
+      "vocabulary": 19283,
+      "vs raw": "4%"
+    }
+  ],
+  "split": {
+    "Joy": {
+      "train": 1360,
+      "val": 291,
+      "test": 291
+    },
+    "Sadness": {
+      "train": 2835,
+      "val": 608,
+      "test": 607
+    },
+    "Love": {
+      "train": 2404,
+      "val": 515,
+      "test": 516
+    },
+    "total": {
+      "train": 6599,
+      "val": 1414,
+      "test": 1414
+    }
+  },
+  "tfidf": {
+    "params": {
+      "max_df": "0.9",
+      "max_features": "100000",
+      "min_df": "3",
+      "ngram_range": "(1, 2)",
+      "sublinear_tf": "True"
+    },
+    "shapes": {
+      "train": [
+        6599,
+        56002
+      ],
+      "val": [
+        1414,
+        56002
+      ],
+      "test": [
+        1414,
+        56002
+      ]
+    }
+  },
+  "integration": {
+    "lexicon": "data/external/arabic_emotion_lexicon_seed.csv",
+    "lexicon_size": 115,
+    "metadata_table": false
+  },
+  "lexicon_check": {
+    "coverage": 0.7894,
+    "lexicon_only_accuracy": 0.561
+  },
+  "final": {
+    "rows": 9427,
+    "class_counts": {
+      "Sadness": 4050,
+      "Love": 3435,
+      "Joy": 1942
+    },
+    "columns": [
+      "poem_id",
+      "label",
+      "label_id",
+      "split",
+      "source",
+      "label_imputed",
+      "record_repaired",
+      "text_clean",
+      "text_nostop",
+      "text_stem",
+      "text_bert",
+      "n_words",
+      "n_chars",
+      "n_verses",
+      "words_per_verse",
+      "avg_word_len",
+      "type_token_ratio",
+      "tashkeel_ratio",
+      "lex_joy",
+      "lex_sadness",
+      "lex_love",
+      "lex_joy_per100",
+      "lex_sadness_per100",
+      "lex_love_per100",
+      "lex_total",
+      "lex_dominant",
+      "length_bucket",
+      "n_chunks_200w"
+    ]
+  }
+}

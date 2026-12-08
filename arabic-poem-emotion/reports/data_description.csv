@@ -1,0 +1,9 @@
+Item,Description
+Number of instances,"9,452 poems"
+Features,"poem_id (int), poem (Arabic text), verses (int), emotion (label)"
+Target variable,"emotion: Joy / Sadness / Love (single label, 3 classes)"
+Data type,"Unstructured text (Arabic, UTF-8) + 1 numeric column"
+Language style,"Classical & Modern Standard Arabic, often with diacritics (tashkeel)"
+Unique poem_ids,"9,452"
+Labelled poems,"9,449"
+Text size,10.6 M characters
