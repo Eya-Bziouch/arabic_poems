@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+# smoke-test output of notebook 07 (not a real result)
+models/*_smoke.csv

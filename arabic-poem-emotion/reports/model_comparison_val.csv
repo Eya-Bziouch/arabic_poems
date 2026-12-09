@@ -1,0 +1,8 @@
+,accuracy,macro_f1
+LinearSVC,0.662,0.6534
+LinearSVC tuned (C=0.1),0.662,0.6534
+Final pipeline (calibrated),0.6535,0.636
+LogisticRegression,0.6322,0.619
+ComplementNB,0.6124,0.569
+Lexicon rule,0.5375,0.5083
+Majority class,0.43,0.2005

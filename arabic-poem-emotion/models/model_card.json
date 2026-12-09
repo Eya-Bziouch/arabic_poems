@@ -1,0 +1,69 @@
+{
+  "model": "word+char TF-IDF -> LinearSVC (class_weight=balanced) -> sigmoid calibration",
+  "labels": [
+    "Joy",
+    "Sadness",
+    "Love"
+  ],
+  "input": "raw poem -> src.features.prepare_text -> columns text_nostop, text_clean",
+  "trained_on": "train + val",
+  "n_train": 8013,
+  "params": {
+    "C": 0.1,
+    "word_tfidf": {
+      "ngram_range": "(1, 2)",
+      "min_df": "3",
+      "max_df": "0.9",
+      "sublinear_tf": "True",
+      "max_features": "100000",
+      "token_pattern": "(?u)\\b\\w\\w+\\b"
+    },
+    "char_tfidf": {
+      "analyzer": "char_wb",
+      "ngram_range": "(2, 5)",
+      "min_df": "3",
+      "sublinear_tf": "True",
+      "max_features": "200000"
+    },
+    "calibration": "sigmoid, ensemble=False, cv=5"
+  },
+  "cv_train_macro_f1": {
+    "mean": 0.6184,
+    "std": 0.011
+  },
+  "validation": {
+    "Majority class": {
+      "accuracy": 0.43,
+      "macro_f1": 0.2005
+    },
+    "Lexicon rule": {
+      "accuracy": 0.5375,
+      "macro_f1": 0.5083
+    },
+    "ComplementNB": {
+      "accuracy": 0.6124,
+      "macro_f1": 0.569,
+      "fit_seconds": 0.4
+    },
+    "LogisticRegression": {
+      "accuracy": 0.6322,
+      "macro_f1": 0.619,
+      "fit_seconds": 95.1
+    },
+    "LinearSVC": {
+      "accuracy": 0.662,
+      "macro_f1": 0.6534,
+      "fit_seconds": 9.3
+    },
+    "LinearSVC tuned (C=0.1)": {
+      "accuracy": 0.662,
+      "macro_f1": 0.6534
+    },
+    "Final pipeline (calibrated)": {
+      "accuracy": 0.6535,
+      "macro_f1": 0.636
+    }
+  },
+  "sklearn_version": "1.8.0",
+  "created": "2026-12-09"
+}

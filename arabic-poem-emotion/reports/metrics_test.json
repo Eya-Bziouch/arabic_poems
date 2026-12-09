@@ -1,0 +1,49 @@
+{
+  "model": "word+char TF-IDF -> LinearSVC (class_weight=balanced) -> sigmoid calibration",
+  "C": 0.1,
+  "n_test": 1414,
+  "accuracy": 0.6464,
+  "macro_f1": 0.6299,
+  "per_class": {
+    "Joy": {
+      "precision": 0.6309,
+      "recall": 0.5052,
+      "f1-score": 0.5611,
+      "support": 291.0
+    },
+    "Sadness": {
+      "precision": 0.6575,
+      "recall": 0.7051,
+      "f1-score": 0.6804,
+      "support": 607.0
+    },
+    "Love": {
+      "precision": 0.6396,
+      "recall": 0.657,
+      "f1-score": 0.6482,
+      "support": 516.0
+    }
+  },
+  "by_length_bucket": {
+    "short": {
+      "n": 466,
+      "accuracy": 0.7103,
+      "macro_f1": 0.6872
+    },
+    "medium": {
+      "n": 489,
+      "accuracy": 0.6094,
+      "macro_f1": 0.6025
+    },
+    "long": {
+      "n": 459,
+      "accuracy": 0.6209,
+      "macro_f1": 0.595
+    }
+  },
+  "validation_macro_f1": 0.636,
+  "paper_reference_macro_f1": {
+    "CNN": 0.62,
+    "AraBERT": 0.77
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "chosen": "word + char",
+  "word_tfidf": {
+    "ngram_range": "(1, 2)",
+    "min_df": "3",
+    "max_df": "0.9",
+    "sublinear_tf": "True",
+    "max_features": "100000",
+    "token_pattern": "(?u)\\b\\w\\w+\\b"
+  },
+  "char_tfidf": {
+    "analyzer": "char_wb",
+    "ngram_range": "(2, 5)",
+    "min_df": "3",
+    "sublinear_tf": "True",
+    "max_features": "200000"
+  },
+  "validation": {
+    "word 1-2": {
+      "accuracy": 0.628,
+      "macro_f1": 0.61,
+      "n_features": 56002,
+      "fit_seconds": 0.1
+    },
+    "char_wb 2-5": {
+      "accuracy": 0.6549,
+      "macro_f1": 0.6449,
+      "n_features": 174859,
+      "fit_seconds": 1.5
+    },
+    "word + char": {
+      "accuracy": 0.662,
+      "macro_f1": 0.6534,
+      "n_features": 230861,
+      "fit_seconds": 1.7
+    },
+    "word + char, χ² k=1k": {
+      "accuracy": 0.6337,
+      "macro_f1": 0.6262,
+      "n_features": 1000,
+      "fit_seconds": 0.1
+    },
+    "word + char, χ² k=10k": {
+      "accuracy": 0.6492,
+      "macro_f1": 0.6404,
+      "n_features": 10000,
+      "fit_seconds": 0.2
+    },
+    "word + char, χ² k=50k": {
+      "accuracy": 0.6662,
+      "macro_f1": 0.6571,
+      "n_features": 50000,
+      "fit_seconds": 0.5
+    },
+    "word + char, χ² k=all": {
+      "accuracy": 0.662,
+      "macro_f1": 0.6534,
+      "n_features": 230861,
+      "fit_seconds": 1.7
+    },
+    "engineered only": {
+      "accuracy": 0.5545,
+      "macro_f1": 0.5443,
+      "n_features": 21,
+      "fit_seconds": 0.3
+    },
+    "word + char + engineered": {
+      "accuracy": 0.6513,
+      "macro_f1": 0.6442,
+      "n_features": 230882,
+      "fit_seconds": 34.2
+    }
+  }
+}

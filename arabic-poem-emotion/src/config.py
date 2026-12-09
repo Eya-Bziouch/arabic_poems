@@ -11,9 +11,16 @@ FIG_COLLECTION = ROOT / "reports" / "figures" / "01_collection"
 FIG_UNDERSTANDING = ROOT / "reports" / "figures" / "02_understanding"
 FIG_PREPARATION = ROOT / "reports" / "figures" / "03_preparation"
 REPORTS = ROOT / "reports"
+DATA_FEATURES = DATA_PROCESSED / "features"
+FIG_FEATURES = REPORTS / "figures" / "04_feature_engineering"
+FIG_MODELING = REPORTS / "figures" / "05_modeling"
+FIG_EVALUATION = REPORTS / "figures" / "06_evaluation"
+MODELS = ROOT / "models"
+MODEL_PATH = MODELS / "emotion_model.joblib"
 
 for _p in (DATA_RAW, DATA_EXTERNAL, DATA_INTERIM, DATA_PROCESSED,
-           FIG_COLLECTION, FIG_UNDERSTANDING, FIG_PREPARATION):
+           FIG_COLLECTION, FIG_UNDERSTANDING, FIG_PREPARATION,
+           DATA_FEATURES, FIG_FEATURES, FIG_MODELING, FIG_EVALUATION, MODELS):
     _p.mkdir(parents=True, exist_ok=True)
 
 # --- Data source ---------------------------------------------------------
